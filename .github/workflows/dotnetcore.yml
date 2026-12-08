@@ -1,4 +1,4 @@
-name: Manual NuGet Publication
+name: Build and GitHub Packages
 
 on:
   workflow_dispatch: # Allows manual triggering from the GitHub Actions UI
@@ -17,8 +17,6 @@ jobs:
       run: dotnet restore
     - name: Pack solution
       run: dotnet pack --configuration Release -o out --no-restore    
-    - name: Push nuget packages to Nuget registry
-      run: dotnet nuget push ./out/**/*.nupkg --skip-duplicate --no-symbols true -k ${{secrets.NUGET_TOKEN}} -s https://api.nuget.org/v3/index.json
     - name: Add GitHub registry as nuget source
       run: dotnet nuget add source https://nuget.pkg.github.com/kibnet/index.json --name github --username kibnet --password ${{secrets.GITHUB_TOKEN}} --store-password-in-clear-text
     - name: Push nuget packages to GitHub registry
